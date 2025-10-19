@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD Mobasher Arefin Talha | Portfolio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #3a86ff;
+        --secondary: #8338ec;
+        --accent: #ff006e;
+        --dark: #0f0c29;
+        --light: #f8f9fa;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, var(--dark), #302b63, #24243e);
+        color: var(--light);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Raleway", sans-serif;
+        font-weight: 700;
+      }
+
+      .section {
+        min-height: 100vh;
+        padding: 5rem 2rem;
+        position: relative;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .text-gradient {
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+      }
+
+      /* 3D Animations */
+      .floating {
+        animation: floating 3s ease-in-out infinite;
+      }
+
+      @keyframes floating {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .pulse-glow {
+        animation: pulse-glow 2s infinite;
+      }
+
+      @keyframes pulse-glow {
+        0% {
+          box-shadow: 0 0 5px rgba(58, 134, 255, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 20px rgba(58, 134, 255, 0.8),
+            0 0 30px rgba(131, 56, 236, 0.6);
+        }
+        100% {
+          box-shadow: 0 0 5px rgba(58, 134, 255, 0.5);
+        }
+      }
+
+      .animated-text {
+        display: inline-block;
+        animation: textGlow 2s infinite alternate;
+      }
+
+      @keyframes textGlow {
+        from {
+          text-shadow: 0 0 5px rgba(58, 134, 255, 0.5);
+        }
+        to {
+          text-shadow: 0 0 15px rgba(58, 134, 255, 0.8),
+            0 0 20px rgba(131, 56, 236, 0.6);
+        }
+      }
+
+      /* 3D Cube */
+      .cube-container {
+        width: 200px;
+        height: 200px;
+        position: relative;
+        margin: 0 auto;
+        perspective: 1000px;
+      }
+
+      .cube {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: rotateCube 20s infinite linear;
+      }
+
+      .cube-face {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: rgba(58, 134, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+        font-weight: bold;
+        color: white;
+      }
+
+      .cube-face.front {
+        transform: translateZ(100px);
+      }
+      .cube-face.back {
+        transform: rotateY(180deg) translateZ(100px);
+      }
+      .cube-face.right {
+        transform: rotateY(90deg) translateZ(100px);
+      }
+      .cube-face.left {
+        transform: rotateY(-90deg) translateZ(100px);
+      }
+      .cube-face.top {
+        transform: rotateX(90deg) translateZ(100px);
+      }
+      .cube-face.bottom {
+        transform: rotateX(-90deg) translateZ(100px);
+      }
+
+      @keyframes rotateCube {
+        0% {
+          transform: rotateX(0) rotateY(0);
+        }
+        100% {
+          transform: rotateX(360deg) rotateY(360deg);
+        }
+      }
+
+      /* 3D Project Cards */
+      .project-card {
+        transform-style: preserve-3d;
+        transition: all 0.5s ease;
+        position: relative;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px) rotateX(5deg);
+      }
+
+      .project-card::before {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 5%;
+        width: 90%;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.3);
+        filter: blur(10px);
+        transform: translateZ(-20px);
+        transition: all 0.5s ease;
+      }
+
+      .project-card:hover::before {
+        filter: blur(15px);
+        transform: translateZ(-30px);
+      }
+
+      /* 3D Certification Carousel */
+      .cert-carousel {
+        perspective: 1200px;
+        height: 500px;
+        position: relative;
+        margin: 0 auto;
+        width: 80%;
+      }
+
+      .cert-container {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        transform-style: preserve-3d;
+        transition: transform 1s;
+      }
+
+      .cert-item {
+        position: absolute;
+        width: 300px;
+        height: 400px;
+        left: 50%;
+        top: 50%;
+        margin-left: -150px;
+        margin-top: -200px;
+        border-radius: 15px;
+        transition: transform 0.5s, opacity 0.5s;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      }
+
+      .cert-item.active {
+        transform: translateZ(0px) rotateY(0deg);
+        opacity: 1;
+        z-index: 10;
+      }
+
+      .cert-item.prev {
+        transform: translateZ(-200px) rotateY(-45deg);
+        opacity: 0.7;
+        z-index: 5;
+      }
+
+      .cert-item.next {
+        transform: translateZ(-200px) rotateY(45deg);
+        opacity: 0.7;
+        z-index: 5;
+      }
+
+      .cert-item.far {
+        transform: translateZ(-400px) rotateY(-90deg);
+        opacity: 0.3;
+        z-index: 1;
+      }
+
+      .cert-item.far-right {
+        transform: translateZ(-400px) rotateY(90deg);
+        opacity: 0.3;
+        z-index: 1;
+      }
+
+      .cert-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+
+      .cert-nav {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+        gap: 15px;
+      }
+
+      .nav-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .nav-dot.active {
+        background: var(--primary);
+        transform: scale(1.3);
+      }
+
+      .carousel-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.5rem;
+        color: white;
+        cursor: pointer;
+        z-index: 20;
+        transition: all 0.3s;
+      }
+
+      .carousel-arrow:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .carousel-arrow.prev {
+        left: 20px;
+      }
+
+      .carousel-arrow.next {
+        right: 20px;
+      }
+
+      /* Animated Background Shapes */
+      .shape {
+        position: absolute;
+        opacity: 0.1;
+        animation: float 20s infinite linear;
+      }
+
+      .shape-1 {
+        width: 100px;
+        height: 100px;
+        background: var(--primary);
+        border-radius: 50%;
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .shape-2 {
+        width: 150px;
+        height: 150px;
+        background: var(--secondary);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        top: 60%;
+        left: 80%;
+        animation-delay: -5s;
+      }
+
+      .shape-3 {
+        width: 80px;
+        height: 80px;
+        background: var(--accent);
+        border-radius: 20% 80% 20% 80% / 80% 20% 80% 20%;
+        top: 80%;
+        left: 20%;
+        animation-delay: -10s;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        25% {
+          transform: translate(20px, 20px) rotate(90deg);
+        }
+        50% {
+          transform: translate(0, 40px) rotate(180deg);
+        }
+        75% {
+          transform: translate(-20px, 20px) rotate(270deg);
+        }
+        100% {
+          transform: translate(0, 0) rotate(360deg);
+        }
+      }
+
+      /* Skill Bars */
+      .skill-bar {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+
+      .skill-progress {
+        height: 100%;
+        border-radius: 10px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        width: 0;
+        transition: width 1.5s ease-in-out;
+      }
+
+      /* Timeline */
+      .timeline-item {
+        position: relative;
+        padding-left: 30px;
+        margin-bottom: 30px;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--primary);
+      }
+
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 20px;
+        width: 2px;
+        height: calc(100% + 10px);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .timeline-item:last-child::after {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect py-4">
+      <div class="container flex justify-between items-center">
+        <div class="text-2xl font-bold text-gradient">Mobasher</div>
+        <div class="hidden md:flex space-x-8">
+          <a href="#home" class="hover:text-primary transition-colors">Home</a>
+          <a href="#about" class="hover:text-primary transition-colors"
+            >About</a
+          >
+          <a href="#education" class="hover:text-primary transition-colors"
+            >Education</a
+          >
+          <a href="#experience" class="hover:text-primary transition-colors"
+            >Experience</a
+          >
+          <a href="#skills" class="hover:text-primary transition-colors"
+            >Skills</a
+          >
+          <a href="#projects" class="hover:text-primary transition-colors"
+            >Projects</a
+          >
+          <a href="#certifications" class="hover:text-primary transition-colors"
+            >Certifications</a
+          >
+          <a href="#contact" class="hover:text-primary transition-colors"
+            >Contact</a
+          >
+        </div>
+        <div class="md:hidden">
+          <button id="menu-toggle" class="text-xl">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="section flex items-center justify-center relative overflow-hidden"
+    >
+      <!-- Animated Background Shapes -->
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+
+      <!-- 3D Cube -->
+      <div class="cube-container">
+        <div class="cube">
+          <div class="cube-face front"><i class="fas fa-code"></i></div>
+          <div class="cube-face back"><i class="fas fa-laptop-code"></i></div>
+          <div class="cube-face right"><i class="fas fa-bug"></i></div>
+          <div class="cube-face left"><i class="fas fa-cogs"></i></div>
+          <div class="cube-face top"><i class="fas fa-rocket"></i></div>
+          <div class="cube-face bottom"><i class="fas fa-database"></i></div>
+        </div>
+      </div>
+
+      <div class="container text-center relative z-10">
+        <div class="floating mb-8">
+          <img
+            src="https://ui-avatars.com/api/?name=Mobasher+Talha&size=200&background=3a86ff&color=fff"
+            alt="Profile"
+            class="rounded-full w-40 h-40 mx-auto border-4 border-white shadow-lg pulse-glow"
+          />
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 animated-text">
+          MD Mobasher Arefin Talha
+        </h1>
+        <p class="text-xl md:text-2xl mb-6 text-gradient font-semibold">
+          Software Engineer & SQA Enthusiastic
+        </p>
+        <p class="max-w-2xl mx-auto text-lg mb-8">
+          A Computer Science graduate with practical experience in frontend
+          development using React and Next.js. Now focused on applying my
+          technical and analytical skills toward software quality.
+        </p>
+        <div class="flex justify-center space-x-4">
+          <a
+            href="#contact"
+            class="px-6 py-3 gradient-bg rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 pulse-glow"
+          >
+            Get In Touch
+          </a>
+          <a
+            href="#projects"
+            class="px-6 py-3 glass-effect rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+          >
+            View My Work
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+        <div class="flex flex-col items-center">
+          <span class="text-sm mb-2">Scroll Down</span>
+          <div
+            class="w-6 h-10 border-2 border-white rounded-full flex justify-center"
+          >
+            <div
+              class="w-1 h-3 bg-white rounded-full mt-2 animate-bounce"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="text-4xl font-bold mb-12 text-center">About Me</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div class="glass-effect rounded-xl p-8">
+            <h3 class="text-2xl font-bold mb-6">Professional Journey</h3>
+            <p class="mb-4">
+              I'm a Computer Science graduate from American International
+              University-Bangladesh with hands-on experience in modern web
+              technologies.
+            </p>
+            <p class="mb-4">
+              My expertise spans frontend development with React, Next.js, and
+              testing methodologies with Selenium.
+            </p>
+            <p>
+              I'm constantly learning and adapting to new technologies to stay
+              at the forefront of the software development industry.
+            </p>
+
+            <div class="mt-8 grid grid-cols-2 gap-4">
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <p class="text-3xl font-bold text-gradient">2+</p>
+                <p>Years Experience</p>
+              </div>
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <p class="text-3xl font-bold text-gradient">15+</p>
+                <p>Projects Completed</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="glass-effect rounded-xl p-8 mb-6">
+              <h3 class="text-xl font-bold mb-4">My Mission</h3>
+              <p>
+                To contribute to robust and high-quality software as a Software
+                Engineer or SQA Engineer, creating solutions that make a
+                difference.
+              </p>
+            </div>
+            <div class="glass-effect rounded-xl p-8">
+              <h3 class="text-xl font-bold mb-4">What I Do</h3>
+              <p>
+                I develop user-facing features for web applications using modern
+                frontend technologies and ensure software quality through
+                comprehensive testing methodologies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="text-4xl font-bold mb-12 text-center">Education</h2>
+
+        <div class="max-w-3xl mx-auto">
+          <div class="timeline-item">
+            <h3 class="text-xl font-bold">
+              BSc in Computer Science & Engineering
+            </h3>
+            <p class="text-gradient font-semibold">
+              American International University-Bangladesh
+            </p>
+            <p class="mt-2">06/2021 — 2025 | Dhaka, Bangladesh</p>
+            <p class="mt-2">
+              Focus on software engineering, web technologies, and quality
+              assurance methodologies.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <h3 class="text-xl font-bold">
+              Higher Secondary Certificate (HSC)
+            </h3>
+            <p class="text-gradient font-semibold">
+              Police Lines College, Bogura
+            </p>
+            <p class="mt-2">2018 — 2020 | Bogura, Bangladesh</p>
+            <p class="mt-2">
+              Science Group with focus on Physics, Chemistry, and Higher
+              Mathematics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="text-4xl font-bold mb-12 text-center">
+          Professional Experience
+        </h2>
+
+        <div class="max-w-3xl mx-auto">
+          <div class="timeline-item">
+            <h3 class="text-xl font-bold">Software Developer in Frontend</h3>
+            <p class="text-gradient font-semibold">
+              2025 — Present | TechGiant Pro-TOP, Rampura, Dhaka
+            </p>
+            <p class="mt-2">
+              Developed user-facing features for web applications using modern
+              frontend technologies. Worked closely with the backend team to
+              integrate their work, ensuring a smooth and functional final
+              product.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <h3 class="text-xl font-bold">Web Developer Intern</h3>
+            <p class="text-gradient font-semibold">
+              05/2024 — 08/2024 | Edistys, Dhaka, Bangladesh
+            </p>
+            <p class="mt-2">
+              Worked with tools like HTML, Tailwind CSS, JavaScript, TypeScript,
+              Svelte.js, and Sanity.io CMS to develop dynamic projects.
+              Implemented GROQ queries and integrated features like Embla
+              Carousel to create seamless user experiences.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="text-4xl font-bold mb-12 text-center">Skills & Expertise</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Technical Skills</h3>
+
+            <div class="mb-6">
+              <div class="flex justify-between">
+                <span>Frontend Development</span>
+                <span>90%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="90"></div>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <div class="flex justify-between">
+                <span>React & Next.js</span>
+                <span>85%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="85"></div>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <div class="flex justify-between">
+                <span>Testing & SQA</span>
+                <span>80%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="80"></div>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <div class="flex justify-between">
+                <span>Backend Development</span>
+                <span>70%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-progress" data-width="70"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Technologies & Tools</h3>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <i class="fab fa-html5 text-4xl text-orange-500 mb-2"></i>
+                <p>HTML5</p>
+              </div>
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <i class="fab fa-css3-alt text-4xl text-blue-500 mb-2"></i>
+                <p>CSS3</p>
+              </div>
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <i class="fab fa-js text-4xl text-yellow-500 mb-2"></i>
+                <p>JavaScript</p>
+              </div>
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <i class="fab fa-react text-4xl text-cyan-500 mb-2"></i>
+                <p>React</p>
+              </div>
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <i class="fab fa-python text-4xl text-blue-400 mb-2"></i>
+                <p>Django</p>
+              </div>
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <i class="fas fa-database text-4xl text-green-500 mb-2"></i>
+                <p>MySQL</p>
+              </div>
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <i class="fab fa-git-alt text-4xl text-red-500 mb-2"></i>
+                <p>Git</p>
+              </div>
+              <div class="glass-effect p-4 rounded-lg text-center">
+                <i class="fas fa-vial text-4xl text-purple-500 mb-2"></i>
+                <p>Selenium</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="text-4xl font-bold mb-12 text-center">Featured Projects</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1 -->
+          <div class="project-card">
+            <div class="glass-effect rounded-xl p-6 h-full flex flex-col">
+              <div class="mb-4">
+                <i class="fas fa-home text-4xl text-gradient mb-2"></i>
+                <h3 class="text-xl font-bold mb-2">Real Estate React App</h3>
+                <p class="text-sm">
+                  A fully responsive Real Estate website built using React JS
+                  and Tailwind CSS with modern design and property listings.
+                </p>
+              </div>
+              <div class="mt-auto flex space-x-2">
+                <a
+                  href="https://github.com/ArrayArefin-07/real-estate-react-app"
+                  class="flex-1 text-center px-3 py-2 gradient-bg rounded-lg text-sm"
+                  >Source Code</a
+                >
+                <a
+                  href="https://real-estatereact.netlify.app/"
+                  class="flex-1 text-center px-3 py-2 glass-effect rounded-lg text-sm"
+                  >Live View</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card">
+            <div class="glass-effect rounded-xl p-6 h-full flex flex-col">
+              <div class="mb-4">
+                <i
+                  class="fas fa-graduation-cap text-4xl text-gradient mb-2"
+                ></i>
+                <h3 class="text-xl font-bold mb-2">Edusity React Website</h3>
+                <p class="text-sm">
+                  A fully responsive college/university website built using
+                  React JS with dynamic components and smooth navigation.
+                </p>
+              </div>
+              <div class="mt-auto flex space-x-2">
+                <a
+                  href="https://github.com/ArrayArefin-07/edusity-react-website"
+                  class="flex-1 text-center px-3 py-2 gradient-bg rounded-lg text-sm"
+                  >Source Code</a
+                >
+                <a
+                  href="https://github.com/ArrayArefin-07/real-estate-react-app"
+                  class="flex-1 text-center px-3 py-2 glass-effect rounded-lg text-sm"
+                  >Live View</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card">
+            <div class="glass-effect rounded-xl p-6 h-full flex flex-col">
+              <div class="mb-4">
+                <i class="fas fa-robot text-4xl text-gradient mb-2"></i>
+                <h3 class="text-xl font-bold mb-2">Gemini Clone React</h3>
+                <p class="text-sm">
+                  A Google Gemini 2.0 clone built using React JS and the Gemini
+                  API with AI-powered responses and real-time interactions.
+                </p>
+              </div>
+              <div class="mt-auto flex space-x-2">
+                <a
+                  href="https://github.com/ArrayArefin-07/gemini-clone-react"
+                  class="flex-1 text-center px-3 py-2 gradient-bg rounded-lg text-sm"
+                  >Source Code</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <h2 class="text-4xl font-bold mb-4 text-center">Certifications</h2>
+        <p class="text-center text-xl mb-12 max-w-2xl mx-auto">
+          Professional certifications and completed courses that demonstrate my
+          commitment to continuous learning.
+        </p>
+
+        <div class="cert-carousel">
+          <div class="carousel-arrow prev">
+            <i class="fas fa-chevron-left"></i>
+          </div>
+
+          <div class="cert-container" id="cert-container">
+            <!-- Certificate 1 -->
+            <div class="cert-item glass-effect active" data-index="0">
+              <div class="cert-icon">
+                <i class="fas fa-award"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">Internship Completion</h3>
+              <p class="text-lg mb-2">Edistys</p>
+              <p class="text-sm">Completed: 2024</p>
+            </div>
+
+            <!-- Certificate 2 -->
+            <div class="cert-item glass-effect next" data-index="1">
+              <div class="cert-icon">
+                <i class="fab fa-js"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">JavaScript Fundamentals</h3>
+              <p class="text-lg mb-2">GreatStack</p>
+              <p class="text-sm">Completed: 2023</p>
+            </div>
+
+            <!-- Certificate 3 -->
+            <div class="cert-item glass-effect far" data-index="2">
+              <div class="cert-icon">
+                <i class="fas fa-money-bill-wave"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">Money Management</h3>
+              <p class="text-lg mb-2">Financial Skills Institute</p>
+              <p class="text-sm">Completed: 2023</p>
+            </div>
+
+            <!-- Certificate 4 -->
+            <div class="cert-item glass-effect far-right" data-index="3">
+              <div class="cert-icon">
+                <i class="fas fa-briefcase"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">
+                Digital Product Management
+              </h3>
+              <p class="text-lg mb-2">Product Management Institute</p>
+              <p class="text-sm">Completed: 2023</p>
+            </div>
+
+            <!-- Certificate 5 -->
+            <div class="cert-item glass-effect prev" data-index="4">
+              <div class="cert-icon">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">Corporate Etiquette</h3>
+              <p class="text-lg mb-2">Professional Development Academy</p>
+              <p class="text-sm">Completed: 2022</p>
+            </div>
+
+            <!-- Certificate 6 -->
+            <div class="cert-item glass-effect far" data-index="5">
+              <div class="cert-icon">
+                <i class="fas fa-vial"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">SQA Workshop</h3>
+              <p class="text-lg mb-2">Software Quality Academy</p>
+              <p class="text-sm">Completed: 2022</p>
+            </div>
+          </div>
+
+          <div class="carousel-arrow next">
+            <i class="fas fa-chevron-right"></i>
+          </div>
+        </div>
+
+        <div class="cert-nav" id="cert-nav">
+          <div class="nav-dot active" data-index="0"></div>
+          <div class="nav-dot" data-index="1"></div>
+          <div class="nav-dot" data-index="2"></div>
+          <div class="nav-dot" data-index="3"></div>
+          <div class="nav-dot" data-index="4"></div>
+          <div class="nav-dot" data-index="5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="text-4xl font-bold mb-12 text-center">Get In Touch</h2>
+
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <div
+                  class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                  <p class="font-semibold">Email</p>
+                  <p>mobasherarefint2001@gmail.com</p>
+                </div>
+              </div>
+
+              <div class="flex items-center">
+                <div
+                  class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                  <p class="font-semibold">Phone</p>
+                  <p>01571038407</p>
+                </div>
+              </div>
+
+              <div class="flex items-center">
+                <div
+                  class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4"
+                >
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <p class="font-semibold">Location</p>
+                  <p>BAshundhara R/A, Dhaka, Bangladesh</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <h4 class="text-xl font-bold mb-4">Connect With Me</h4>
+              <div class="flex space-x-4">
+                <a
+                  href="https://linkedin.com/in/md-mobasher-arefin-talha-4b9604222"
+                  class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center"
+                >
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a
+                  href="https://github.com/ArrayArefin-07"
+                  class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center"
+                >
+                  <i class="fab fa-github"></i>
+                </a>
+                <a
+                  href="https://x.com/MArefin1"
+                  class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center"
+                >
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a
+                  href="https://mobasherarefin.blogspot.com/"
+                  class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center"
+                >
+                  <i class="fab fa-blogger"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-effect rounded-xl p-8">
+            <h3 class="text-2xl font-bold mb-6">Send Me a Message</h3>
+            <form>
+              <div class="mb-4">
+                <label class="block mb-2">Name</label>
+                <input
+                  type="text"
+                  class="w-full bg-transparent border border-white border-opacity-30 rounded-lg px-4 py-2 focus:outline-none focus:border-primary"
+                />
+              </div>
+              <div class="mb-4">
+                <label class="block mb-2">Email</label>
+                <input
+                  type="email"
+                  class="w-full bg-transparent border border-white border-opacity-30 rounded-lg px-4 py-2 focus:outline-none focus:border-primary"
+                />
+              </div>
+              <div class="mb-4">
+                <label class="block mb-2">Message</label>
+                <textarea
+                  rows="5"
+                  class="w-full bg-transparent border border-white border-opacity-30 rounded-lg px-4 py-2 focus:outline-none focus:border-primary"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full gradient-bg py-3 rounded-lg font-semibold hover:shadow-xl transition-all duration-300"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 glass-effect">
+      <div class="container text-center">
+        <p>&copy; 2025 MD Mobasher Arefin Talha. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Certification Carousel
+      document.addEventListener("DOMContentLoaded", function () {
+        const certContainer = document.getElementById("cert-container");
+        const certificates = document.querySelectorAll(".cert-item");
+        const navDots = document.querySelectorAll(".nav-dot");
+        const prevArrow = document.querySelector(".carousel-arrow.prev");
+        const nextArrow = document.querySelector(".carousel-arrow.next");
+
+        let currentIndex = 0;
+        const totalCertificates = certificates.length;
+
+        // Position certificates in 3D space
+        function positionCertificates() {
+          certificates.forEach((certificate, index) => {
+            certificate.classList.remove(
+              "active",
+              "prev",
+              "next",
+              "far",
+              "far-right"
+            );
+
+            if (index === currentIndex) {
+              certificate.classList.add("active");
+            } else if (index === (currentIndex + 1) % totalCertificates) {
+              certificate.classList.add("next");
+            } else if (
+              index ===
+              (currentIndex - 1 + totalCertificates) % totalCertificates
+            ) {
+              certificate.classList.add("prev");
+            } else if (
+              index === (currentIndex + 2) % totalCertificates ||
+              index ===
+                (currentIndex - 2 + totalCertificates) % totalCertificates
+            ) {
+              if (index > currentIndex) {
+                certificate.classList.add("far-right");
+              } else {
+                certificate.classList.add("far");
+              }
+            } else {
+              certificate.style.display = "none";
+            }
+          });
+
+          // Update navigation dots
+          navDots.forEach((dot, index) => {
+            dot.classList.toggle("active", index === currentIndex);
+          });
+        }
+
+        // Initialize carousel
+        positionCertificates();
+
+        // Next certificate
+        function nextCertificate() {
+          currentIndex = (currentIndex + 1) % totalCertificates;
+          positionCertificates();
+        }
+
+        // Previous certificate
+        function prevCertificate() {
+          currentIndex =
+            (currentIndex - 1 + totalCertificates) % totalCertificates;
+          positionCertificates();
+        }
+
+        // Event listeners for arrows
+        prevArrow.addEventListener("click", prevCertificate);
+        nextArrow.addEventListener("click", nextCertificate);
+
+        // Event listeners for navigation dots
+        navDots.forEach((dot, index) => {
+          dot.addEventListener("click", () => {
+            currentIndex = index;
+            positionCertificates();
+          });
+        });
+
+        // Auto-rotate carousel
+        let autoRotate = setInterval(nextCertificate, 4000);
+
+        // Pause auto-rotation on hover
+        certContainer.addEventListener("mouseenter", () => {
+          clearInterval(autoRotate);
+        });
+
+        certContainer.addEventListener("mouseleave", () => {
+          autoRotate = setInterval(nextCertificate, 4000);
+        });
+
+        // Keyboard navigation
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") {
+            prevCertificate();
+          } else if (e.key === "ArrowRight") {
+            nextCertificate();
+          }
+        });
+
+        // Animate skill bars on scroll
+        function animateSkillBars() {
+          const skillBars = document.querySelectorAll(".skill-progress");
+          skillBars.forEach((bar) => {
+            const width = bar.getAttribute("data-width");
+            bar.style.width = width + "%";
+          });
+        }
+
+        // Initialize skill bars when in view
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateSkillBars();
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+
+        observer.observe(document.getElementById("skills"));
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute("href");
+            if (targetId === "#") return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+
+        // Mobile menu toggle
+        document
+          .getElementById("menu-toggle")
+          .addEventListener("click", function () {
+            const menu = document.querySelector(".hidden.md\\:flex");
+            menu.classList.toggle("hidden");
+            menu.classList.toggle("flex");
+            menu.classList.toggle("flex-col");
+            menu.classList.toggle("absolute");
+            menu.classList.toggle("top-16");
+            menu.classList.toggle("left-0");
+            menu.classList.toggle("w-full");
+            menu.classList.toggle("bg-dark");
+            menu.classList.toggle("p-4");
+            menu.classList.toggle("space-y-4");
+          });
+      });
+    </script>
+  </body>
+</html>
